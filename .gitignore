@@ -1,0 +1,35 @@
+# Maven
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Visual Studio Code
+.vscode/
+
+# Eclipse
+.settings/
+.classpath
+.project
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Configurações locais
+application-local.yml
+application-local.properties
+
+# Logs
+*.log
+logs/
+
+# Sistema operacional
+desktop.ini
+Thumbs.db
+.DS_Store
