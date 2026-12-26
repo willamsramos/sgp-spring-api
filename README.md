@@ -522,7 +522,7 @@ sem depender de uma instância MySQL.
 - [x] Configuração Docker.
 - [x] Implementação dos testes automatizados.
 - [x] Validação da compilação e empacotamento.
-- [ ] Validação final dos testes automatizados.
+- [x] Validação final dos testes automatizados.
 - [ ] Validação da execução dos containers.
 - [ ] Controle de permissões por perfil de usuário.
 - [ ] Ampliação da cobertura de testes.
