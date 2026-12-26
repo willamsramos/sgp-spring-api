@@ -7,3 +7,5 @@ target
 *.log
 *.csv
 desktop.ini
+
+**/*.csv

@@ -33,3 +33,5 @@ logs/
 desktop.ini
 Thumbs.db
 .DS_Store
+# Exportacoes do banco de dados
+*.csv
