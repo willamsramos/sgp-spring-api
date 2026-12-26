@@ -523,7 +523,7 @@ sem depender de uma instância MySQL.
 - [x] Implementação dos testes automatizados.
 - [x] Validação da compilação e empacotamento.
 - [x] Validação final dos testes automatizados.
-- [ ] Validação da execução dos containers.
+- [x] Validação da execução dos containers.
 - [ ] Controle de permissões por perfil de usuário.
 - [ ] Ampliação da cobertura de testes.
 - [ ] Pipeline de CI/CD.
