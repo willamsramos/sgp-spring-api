@@ -40,11 +40,13 @@ public class SecurityConfig {
             "/api/auth/login",
             "/api/auth/refresh",
             "/health",
+            "/api/docs",
             "/api/docs/**",
             "/v3/api-docs/**",
             "/v3/api-docs",
             "/swagger-ui/**",
-            "/swagger-ui.html"
+            "/swagger-ui.html",
+            "/api/swagger-ui/**"
     };
 
     private final CustomUserDetailsService userDetailsService;
