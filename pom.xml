@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>com.projetofullstack</groupId>
-    <artifactId>projeto-api</artifactId>
+    <artifactId>sgp-spring-api</artifactId>
     <version>1.0.0</version>
-    <name>projeto-api</name>
+    <name>sgp-spring-api</name>
     <description>API REST (Spring Boot + MySQL) para gestao de Usuarios, Projetos e Tarefas, com autenticacao JWT</description>
     <packaging>jar</packaging>
 
@@ -114,7 +114,7 @@
     </dependencies>
 
     <build>
-        <finalName>projeto-api</finalName>
+        <finalName>sgp-spring-api</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
