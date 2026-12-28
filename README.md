@@ -1,13 +1,18 @@
-
 # 🚀 SGP — Sistema de Gestão de Projetos
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.16-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+[Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+
+[Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.16-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+
+[MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+[Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+[Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+
+[JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+[Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
 
 ## 📌 Sobre o projeto
 
@@ -42,7 +47,7 @@ Este repositório contém o back-end da aplicação.
 - Consulta, atualização e exclusão de usuários.
 - Gerenciamento de status.
 - Validação de e-mail e CPF duplicados.
-- Criptografia de senhas utilizando BCrypt.
+- Armazenamento seguro de senhas utilizando hash BCrypt.
 
 ### Projetos
 
@@ -70,9 +75,9 @@ Este repositório contém o back-end da aplicação.
 ## 🛠️ Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
-|---|---|
+| --- | --- |
 | Java 17 | Linguagem de programação |
-| Spring Boot 3.3.4 | Framework back-end |
+| Spring Boot 3.5.16 | Framework back-end |
 | Spring Web | Desenvolvimento da API REST |
 | Spring Data JPA | Persistência de dados |
 | Hibernate | Mapeamento objeto-relacional |
@@ -106,7 +111,7 @@ flowchart TD
 ```
 
 | Camada | Responsabilidade |
-|---|---|
+| --- | --- |
 | Controller | Receber requisições HTTP e retornar respostas |
 | Service | Implementar as regras de negócio |
 | Repository | Realizar operações no banco de dados |
@@ -118,7 +123,7 @@ flowchart TD
 
 ## 📂 Estrutura do projeto
 
-```text
+```
 sgp-spring-api/
 ├── src/
 │   ├── main/
@@ -167,7 +172,7 @@ erDiagram
 ### Enumerações
 
 | Enum | Valores |
-|---|---|
+| --- | --- |
 | StatusUsuario | ATIVO, INATIVO, BLOQUEADO |
 | StatusProjeto | ATIVO, CONCLUIDO, CANCELADO |
 | StatusTarefa | PENDENTE, FAZENDO, CONCLUIDA |
@@ -188,6 +193,13 @@ Para execução utilizando containers:
 - Docker Compose.
 
 ## 🚀 Executando a aplicação localmente
+
+### Clonar o repositório
+
+```bash
+git clone https://github.com/WillamsRamos/sgp-spring-api.git
+cd sgp-spring-api
+```
 
 ### 1. Criar o banco de dados
 
@@ -225,7 +237,7 @@ mvn spring-boot:run
 
 A API estará disponível em:
 
-http://localhost:8000
+[http://localhost:8000](http://localhost:8000/)
 
 ### 4. Gerar o arquivo JAR
 
@@ -244,7 +256,7 @@ java -jar target/sgp-spring-api.jar
 Copie o arquivo de exemplo:
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env
 ```
 
 Edite o arquivo `.env` e configure senhas reais e uma
@@ -282,7 +294,7 @@ docker compose down
 ```
 
 | Serviço | Porta no host |
-|---|---|
+| --- | --- |
 | API Spring Boot | 8000 |
 | MySQL | 3307 (localhost) |
 
@@ -295,7 +307,7 @@ automaticamente quando as credenciais são alteradas.
 ## 🔧 Variáveis de ambiente
 
 | Variável | Descrição | Valor padrão |
-|---|---|---|
+| --- | --- | --- |
 | PORT | Porta da aplicação local | 8000 |
 | DB_HOST | Host do banco local | localhost |
 | DB_PORT | Porta do banco local | 3306 |
@@ -322,13 +334,13 @@ O Flyway é responsável pelo versionamento do banco de dados.
 
 As migrações estão localizadas em:
 
-```text
+```
 src/main/resources/db/migration/
 ```
 
 A migração inicial:
 
-```text
+```
 V1__criacao_inicial.sql
 ```
 
@@ -349,7 +361,7 @@ principal, deixando o gerenciamento do schema com o Flyway.
 Com a aplicação em execução, acesse:
 
 | Recurso | Endereço |
-|---|---|
+| --- | --- |
 | Swagger UI | http://localhost:8000/api/docs |
 | OpenAPI JSON | http://localhost:8000/v3/api-docs |
 | Health Check | http://localhost:8000/health |
@@ -377,14 +389,14 @@ sequenceDiagram
 
 Para acessar endpoints protegidos, envie o cabeçalho:
 
-```http
+```
 Authorization: Bearer <accessToken>
 ```
 
 Para renovar o access token, envie o refresh token
 no cabeçalho Authorization para o endpoint:
 
-```http
+```
 POST /api/auth/refresh
 ```
 
@@ -393,7 +405,7 @@ POST /api/auth/refresh
 ### Autenticação
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | POST | /api/auth/registrar | Cadastrar usuário |
 | POST | /api/auth/login | Realizar login |
 | POST | /api/auth/refresh | Renovar access token |
@@ -402,7 +414,7 @@ POST /api/auth/refresh
 ### Usuários
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | GET | /api/usuarios | Listar usuários |
 | GET | /api/usuarios/{id} | Buscar usuário |
 | POST | /api/usuarios | Criar usuário |
@@ -412,7 +424,7 @@ POST /api/auth/refresh
 ### Projetos
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | GET | /api/projetos | Listar projetos |
 | GET | /api/projetos/{id} | Buscar projeto |
 | POST | /api/projetos | Criar projeto |
@@ -423,7 +435,7 @@ POST /api/auth/refresh
 ### Tarefas
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | GET | /api/tarefas | Listar tarefas |
 | GET | /api/tarefas/{id} | Buscar tarefa |
 | POST | /api/tarefas | Criar tarefa |
@@ -433,7 +445,7 @@ POST /api/auth/refresh
 ### Monitoramento
 
 | Método | Endpoint | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | GET | /health | Verificar disponibilidade da aplicação |
 
 ## 🔎 Filtros e paginação
@@ -442,21 +454,21 @@ Os endpoints de listagem utilizam Spring Data JPA
 com suporte a paginação, ordenação e filtros.
 
 | Recurso | Filtros |
-|---|---|
+| --- | --- |
 | Usuários | status |
 | Projetos | status, responsavelId |
 | Tarefas | status, prioridade, projetoId |
 
 Exemplo:
 
-```http
+```
 GET /api/projetos?status=ATIVO&page=0&size=20&sort=nome,asc
 ```
 
 ## 📡 Códigos de resposta HTTP
 
 | Código | Descrição |
-|---|---|
+| --- | --- |
 | 200 | Requisição realizada com sucesso |
 | 201 | Recurso criado |
 | 204 | Recurso removido |
@@ -490,6 +502,19 @@ mvn clean test
 O perfil de testes utiliza um banco H2 em memória,
 sem depender de uma instância MySQL.
 
+## 🔗 Integração com o front-end
+
+A API REST está integrada a uma aplicação web desenvolvida
+com React, Vite, Bootstrap e Axios.
+
+O front-end disponibiliza uma interface responsiva para
+gerenciamento de usuários, projetos e tarefas, com
+autenticação JWT e dashboard de indicadores.
+
+Repositório:
+
+[sgp-react-web](https://github.com/WillamsRamos/sgp-react-web)
+
 ## 📚 Conceitos aplicados
 
 - Programação Orientada a Objetos.
@@ -512,22 +537,96 @@ sem depender de uma instância MySQL.
 
 ## 📈 Status do projeto
 
-- [x] Estrutura da API REST.
-- [x] Entidades e relacionamentos.
-- [x] Repositories e Services.
-- [x] CRUD de usuários, projetos e tarefas.
-- [x] Autenticação JWT.
-- [x] Documentação Swagger.
-- [x] Migrações Flyway.
-- [x] Configuração Docker.
-- [x] Implementação dos testes automatizados.
-- [x] Validação da compilação e empacotamento.
-- [x] Validação final dos testes automatizados.
-- [x] Validação da execução dos containers.
-- [ ] Controle de permissões por perfil de usuário.
-- [ ] Ampliação da cobertura de testes.
-- [ ] Pipeline de CI/CD.
-- [ ] Deploy em nuvem.
+- [x]  Estrutura da API REST.
+- [x]  Entidades e relacionamentos.
+- [x]  Repositories e Services.
+- [x]  CRUD de usuários, projetos e tarefas.
+- [x]  Autenticação JWT.
+- [x]  Documentação Swagger.
+- [x]  Migrações Flyway.
+- [x]  Configuração Docker.
+- [x]  Implementação dos testes automatizados.
+- [x]  Validação da compilação e empacotamento.
+- [x]  Validação final dos testes automatizados.
+- [x]  Validação da execução dos containers.
+- [x]  Atualização das dependências do backend.
+- [x]  Auditoria com OWASP Dependency-Check.
+- [x]  Verificação de segredos com Gitleaks.
+- [x]  Verificação de arquivos sensíveis no histórico Git.
+- [ ]  Correção das vulnerabilidades remanescentes.
+- [ ]  Restrição do Swagger em ambiente de produção.
+- [ ]  Controle de permissões por perfil de usuário.
+- [ ]  Ampliação da cobertura de testes.
+- [ ]  Pipeline de CI/CD.
+- [ ]  Deploy em nuvem.
+
+## 🔍 Auditoria de segurança
+
+Durante a evolução do projeto, foram realizadas auditorias
+de dependências e verificações de segredos no código-fonte.
+
+### Ferramentas utilizadas
+
+- OWASP Dependency-Check.
+- Gitleaks 8.30.1.
+- Git.
+
+### Atualização de dependências
+
+| Dependência | Versão anterior | Versão atual |
+| --- | --- | --- |
+| Spring Boot | 3.3.4 | 3.5.16 |
+| Springdoc OpenAPI | 2.6.0 | 2.10.3 |
+| Swagger UI | 5.17.14 | 5.36.0 |
+
+### Resultados da auditoria de dependências
+
+| Indicador | Antes | Depois |
+| --- | --- | --- |
+| Vulnerabilidades distintas reportadas | 25 | 2 |
+| Ocorrências reportadas | 50 | 4 |
+
+As vulnerabilidades remanescentes estão relacionadas
+ao DOMPurify incorporado ao Swagger UI:
+
+- CVE-2026-144292.
+- CVE-2026-140391.
+
+A atualização da base NVD apresentou limitações de acesso.
+Por isso, os resultados das auditorias não são plenamente
+comparáveis e não representam uma análise completa e
+atualizada de todas as dependências.
+
+### Verificação de segredos
+
+Auditoria realizada em 28/12/2026.
+
+| Verificação | Resultado |
+| --- | --- |
+| Commits analisados em 28/12/2026 | 22 |
+| Segredos detectados no histórico Git analisado | 0 |
+| Proteção do arquivo .env | Confirmada |
+| Credenciais reais no .env.example | Nenhuma |
+| Dados pessoais na migration inicial | Nenhum |
+
+O Gitleaks identificou uma chave JWT no arquivo .env local,
+que está protegido pelo .gitignore e não é versionado.
+
+Comandos utilizados:
+
+```bash
+gitleaks git --redact=100 --verbose .
+gitleaks dir --redact=100 --verbose .
+```
+
+> Os resultados representam as verificações realizadas
+na data da auditoria e não garantem a ausência de
+vulnerabilidades na aplicação.
+>
+
+O projeto possui finalidade educacional e de portfólio,
+não sendo destinado ao uso em produção com dados reais
+sem a implementação de melhorias adicionais de segurança.
 
 ## 🛡️ Segurança e melhorias futuras
 
@@ -550,7 +649,7 @@ antes de ser utilizada em produção, especialmente:
 
 Desenvolvedor Back-end | Java | Spring Boot
 
-[![GitHub](https://img.shields.io/badge/GitHub-WillamsRamos-181717?style=for-the-badge&logo=github)](https://github.com/WillamsRamos)
+[GitHub](https://img.shields.io/badge/GitHub-WillamsRamos-181717?style=for-the-badge&logo=github)
 
 ## 🤝 Agradecimentos
 
